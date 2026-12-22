@@ -12,9 +12,8 @@ that point onward, its pose and turn sequence agree with the 741-cell
 reference spiral. The turn sequence is therefore not eventually periodic,
 subject to the premises stated below.
 
-This is a conditional formal result, not a claim of global minimality. No
-claim is made that 231 is the smallest possible seed, and no priority or
-"first" claim is made.
+This is a conditional formal result. Global minimality is not claimed, and
+no priority claim is made.
 
 ## Status and premises
 
@@ -35,20 +34,18 @@ independent audit of the exact correspondence between the formal definitions
 and the mathematical statement remains necessary. For that reason, the
 231-cell result is described here as conditional on P1 and P2.
 
-## Relation to prior configurations
+## Provenance
 
-Published reference points known at the time of preparation include a
-741-cell configuration, 385-cell and 487-cell configurations, and a
-236-cell configuration reported in a community post with verification code
-but without peer review or a Lean formalization. The present 231-cell
-configuration is five cells smaller than that 236-cell report.
+The 231-cell configuration was obtained by local search, beginning from a
+published seed for the same reference spiral [2] and proceeding through a
+sequence of closure-preserving local modifications. The reference spiral
+itself is taken from [1].
 
-The 231-cell configuration was obtained by a separate local-search lineage
-beginning from the published 385-cell configuration and proceeding through a
-sequence of closure-preserving local modifications. It was not derived from
-the 236-cell configuration. The two lineages share the same reference spiral
-and the same starting pose, so they are independent as search lineages, not
-independent of the common reference construction.
+[1] B. Gundersen, "Langton's ant need not build a highway," Hexagon
+2612.04270, 2026. Preprint.
+
+[2] R. Morihara, expanding-spiral seeds, Hexagon 2612.04807, 2026.
+Preprint.
 
 ## Files
 
@@ -121,6 +118,19 @@ candidate follows the reference spiral forever. Local modifications were
 accepted only when synchronization and this closure condition continued to
 hold. The final configuration was then encoded and checked in Lean.
 
+## Related lower-bound result
+
+In a separate Lean development, we have proved that every initial
+configuration with at most one black cell eventually enters the highway, in
+the formal `EventuallyHighway` sense used there. Equivalently, a
+non-highway seed requires at least two black cells (`k >= 2`) in that
+formalization. The proof type-checks with no `sorry` and reports only the
+standard axioms. It is not included in `Langton231.lean`. The connection
+between `EventuallyHighway` and the turn-word formulation of the highway
+conjecture has not yet been established, and an independent audit of the
+formal definitions remains necessary. This lower bound does not prove
+minimality for the 231-cell construction.
+
 ## Limitations
 
 - Global minimality is not proved.
@@ -137,9 +147,7 @@ The author is responsible for the claims, limitations, and release decision.
 
 ## Authorship commitment
 
-The commitment hashes have not yet been inserted. Before release, the owner
-must generate the secret offline and replace both placeholders with digests
-produced by `make_commitment.py`. The secret itself must never be committed.
-
-Cryptographic Authorship Proof (SHA-256): PLACEHOLDER_NOT_YET_INSERTED
-Cryptographic Authorship Proof (SHA-512): PLACEHOLDER_NOT_YET_INSERTED
+No authorship-commitment hashes have been inserted in this release, and no
+such commitment should be inferred from this repository. The owner may add
+SHA-256 and SHA-512 digests, generated offline with `make_commitment.py`
+from a secret that is never committed, in a later commit.

@@ -19,17 +19,12 @@ Langton's ant moves on a square lattice whose cells are white or black. On a
 white cell the ant turns right; on a black cell it turns left. It flips the
 colour of the cell and moves forward. A long-standing question asked whether
 every finite initial configuration eventually produces the period-104
-highway. A 741-cell initial configuration has been reported to generate an
-expanding square spiral instead, with a turn sequence that is not eventually
-periodic. Smaller seeds for the same spiral have since been reported,
-including 385-cell and 487-cell configurations and a 236-cell configuration
-in a community post with verification code but without peer review or Lean
-formalization.
+highway. An expanding square spiral with a turn sequence that is not
+eventually periodic has been reported [1]; this note uses that spiral as
+the reference trajectory.
 
-The present note records a 231-cell seed obtained by local minimization from
-the 385-cell lineage. It is five cells smaller than the 236-cell report. It
-was not derived from that 236-cell configuration, although both lineages use
-the same reference spiral and starting pose.
+The present note records a 231-cell seed for the same reference spiral,
+obtained by local search beginning from a published seed [2].
 
 ## 2. Result
 
@@ -81,15 +76,14 @@ the read set.
 ## 4. Search lineage
 
 The configuration was reached by repeated local modifications beginning from
-the published 385-cell seed. Intermediate sizes included 354, 297, 291, 260,
-258, 254, 251, 250, 249, 248, 247, 240, 233, and 232 before the final
-231-cell configuration. Moves included deletions, compensating additions,
+a published seed [2]. Moves included deletions, compensating additions,
 exchanges, and equal-size plateau moves. A move was retained only when exact
 synchronization and the closure test continued to pass.
 
-This lineage is a finite-search record. It does not prove that no smaller
-seed exists. Searches that failed to find a seed with 230 or fewer cells are
-observations within their stated ranges, not a lower bound.
+This lineage is a finite-search record. It does not prove that no seed with
+230 or fewer black cells exists. Searches that did not find such a seed are
+observations within their stated ranges. The lower bound proved so far is
+the `k >= 2` result described in Section 6.
 
 ## 5. Lean formalization
 
@@ -105,7 +99,19 @@ Lean development. Verification therefore requires that upstream artifact,
 Lean 4.19.0, and Mathlib 4.19.0. The upstream modules are not redistributed in
 this package.
 
-## 6. Limitations
+## 6. Related lower bound
+
+In a separate Lean development, every initial configuration with at most
+one black cell has been proved to eventually enter the highway, in the
+formal `EventuallyHighway` sense used there. Thus a non-highway seed
+requires at least two black cells (`k >= 2`) in that formalization. The
+proof type-checks with no `sorry` and reports only standard axioms. The
+connection between `EventuallyHighway` and the turn-word formulation of
+the highway conjecture has not yet been established, and definition
+correspondence requires independent audit. This result does not prove
+minimality for the 231-cell construction.
+
+## 7. Limitations
 
 1. The result is conditional on P1 and P2.
 2. The reference preprint has not completed peer review.
@@ -115,7 +121,7 @@ this package.
 5. Nonexistence of a seed with at most 230 black cells is not claimed.
 6. No priority claim is made.
 
-## 7. AI assistance
+## 8. AI assistance
 
 AI systems assisted with computational search, formalization, verification,
 and drafting. The author is responsible for the claims and limitations.
@@ -124,8 +130,5 @@ and drafting. The author is responsible for the claims and limitations.
 
 1. B. Gundersen, "Langton's ant need not build a highway," Hexagon
    2612.04270, 2026. Preprint.
-2. R. Morihara, smaller expanding-spiral seeds with 385 and 487 black cells,
-   Hexagon 2612.04807, 2026. Preprint.
-3. Y. Kawaguchi and HIVE, 236-black-cell expanding-spiral seed, Wolfram
-   Community post, 2026. Community report with verification code; not peer
-   reviewed and not Lean-formalized.
+2. R. Morihara, expanding-spiral seeds, Hexagon 2612.04807, 2026.
+   Preprint.
