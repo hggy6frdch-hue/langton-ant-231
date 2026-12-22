@@ -58,20 +58,20 @@ independent of the common reference construction.
 - `paper.md` and `paper.tex`: a short paper describing the result and limits.
 - `make_commitment.py`: an offline helper that reads a secret from standard
   input and prints only its SHA-256 and SHA-512 digests.
-- `figures/fig1-initial-configuration.png`: the 231-cell initial
+- `figures/fig1-initial-configuration.svg`: the 231-cell initial
   configuration and starting pose.
-- `figures/fig2-synchronization-board.png`: the board at synchronization
+- `figures/fig2-synchronization-board.svg`: the board at synchronization
   (step 21,310).
-- `figures/fig3-spiral-growth.png`: board snapshots at synchronization and
+- `figures/fig3-spiral-growth.svg`: board snapshots at synchronization and
   10,000, 30,000, and 60,000 steps later, on a common scale.
 
 ## Figures
 
-![Initial configuration: 231 black cells](figures/fig1-initial-configuration.png)
+![Initial configuration: 231 black cells](figures/fig1-initial-configuration.svg)
 
-![Board at synchronization (step 21,310)](figures/fig2-synchronization-board.png)
+![Board at synchronization (step 21,310)](figures/fig2-synchronization-board.svg)
 
-![Spiral growth after synchronization](figures/fig3-spiral-growth.png)
+![Spiral growth after synchronization](figures/fig3-spiral-growth.svg)
 
 SHA-256 of `cells_231.json` as packaged:
 `2e4a80b3d3a3d169b2cf25752ba143af4231922d3794a1b7dfea201606a47b32`

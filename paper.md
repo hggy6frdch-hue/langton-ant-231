@@ -37,11 +37,11 @@ Coordinates are paper coordinates, with `x` increasing east and `y`
 increasing north. The initial black cells are listed in `cells_231.json` and
 `cells_231.txt`. The ant starts at `(7, -15)` facing north.
 
-![Figure 1. Initial configuration: 231 black cells, ant at (7, -15) facing north.](figures/fig1-initial-configuration.png)
+![Figure 1. Initial configuration: 231 black cells, ant at (7, -15) facing north.](figures/fig1-initial-configuration.svg)
 
-![Figure 2. Board at synchronization, step 21,310.](figures/fig2-synchronization-board.png)
+![Figure 2. Board at synchronization, step 21,310.](figures/fig2-synchronization-board.svg)
 
-![Figure 3. Spiral growth: synchronization and 10,000, 30,000, and 60,000 steps later, on a common scale.](figures/fig3-spiral-growth.png)
+![Figure 3. Spiral growth: synchronization and 10,000, 30,000, and 60,000 steps later, on a common scale.](figures/fig3-spiral-growth.svg)
 
 **Conditional theorem.** Assume:
 
