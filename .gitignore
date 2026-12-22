@@ -1,0 +1,38 @@
+# Owner-only material: never publish
+OWNER-MANUAL-ja.md
+SECURITY-AUDIT.md
+secret*
+*.secret
+master-secret*
+commitment-secret*
+
+# Credentials and environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*
+*token*
+*password*
+
+# Lean and editor build artifacts
+.lake/
+*.olean
+*.ilean
+*.trace
+*~
+*.swp
+.DS_Store
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Temporary files
+*.tmp
+*.log
+*.bak

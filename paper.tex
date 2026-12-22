@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A 231-Cell Seed for the Expanding Spiral of Langton's Ant}
+\author{Maren Ellwood (pen name)}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a 231-black-cell initial configuration for the classical
+two-colour Langton's ant. From $(7,-15)$ facing north, the ant reaches the
+reference pose of the known expanding square spiral after $21{,}310$ steps.
+A finite defect-closure certificate then shows that the subsequent pose and
+turn sequence agree with the reference spiral, conditional on the reference
+theorem and the visit-list identity stated below. The configuration and the
+finite certificate are formalized in Lean~4. The formalization contains no
+\texttt{sorry} and reports only standard axioms. We do not claim global
+minimality.
+\end{abstract}
+
+\section{Background}
+Langton's ant moves on a square lattice whose cells are white or black. On a
+white cell the ant turns right; on a black cell it turns left. It flips the
+colour of the cell and moves forward. A 741-cell initial configuration has
+been reported to generate an expanding square spiral, with a turn sequence
+that is not eventually periodic. Smaller seeds for the same spiral have since
+been reported, including 385-cell and 487-cell configurations and a 236-cell
+configuration in a community post with verification code but without peer
+review or Lean formalization.
+
+The present note records a 231-cell seed obtained by local minimization from
+the 385-cell lineage. It is five cells smaller than the 236-cell report. It
+was not derived from that 236-cell configuration, although both lineages use
+the same reference spiral and starting pose.
+
+\section{Result}
+Coordinates are paper coordinates, with $x$ increasing east and $y$
+increasing north. The initial black cells are listed in
+\texttt{cells\_231.json} and \texttt{cells\_231.txt}. The ant starts at
+$(7,-15)$ facing north.
+
+\begin{theorem}[Conditional]
+Assume:
+\begin{enumerate}
+\item[\textbf{P1}] the reference theorem for the 741-cell spiral, including
+its lap structure and non-eventual-periodicity of the turn sequence; and
+\item[\textbf{P2}] the visit-list identity $T(k+1,z)=T(k,f(z))$ for every lap
+$k$ and cell $z$, where $f$ is the partner map of the reference construction.
+\end{enumerate}
+Then, after $21{,}310$ steps, the 231-cell configuration has the reference
+pose, and for every later time its pose and turn sequence equal those of the
+reference spiral shifted by $21{,}310$ steps. In particular, under P1, its
+turn sequence is not eventually periodic.
+\end{theorem}
+
+The word ``conditional'' is essential. The reference work is a preprint, and
+an independent audit of definition correspondence remains open.
+
+\section{Closure certificate}
+Let $D$ be the symmetric difference between the candidate board at
+synchronization and the reference board at lap~0. Here $|D|=1{,}278$. Let $S$
+be the closure of $D$ under iterates of the partner map $f$; the explicit
+certificate has $|S|=1{,}999$. The certificate checks that $S$ is disjoint
+from the lap-0 read set.
+
+Two trajectories with the same pose remain coupled as long as the reference
+trajectory does not read a defect cell. The partner-map identity transfers
+read positions between laps, so disjointness at lap~0 implies that no defect
+cell is read at any later lap. Hence the defect is never read, the poses
+remain equal, and the turn letters agree forever.
+
+\section{Search lineage}
+The configuration was reached by repeated local modifications beginning from
+the published 385-cell seed. Intermediate sizes included 354, 297, 291, 260,
+258, 254, 251, 250, 249, 248, 247, 240, 233, and 232 before the final
+231-cell configuration. Moves included deletions, compensating additions,
+exchanges, and equal-size plateau moves. A move was retained only when exact
+synchronization and the closure test continued to pass.
+
+This lineage is a finite-search record. It does not prove that no smaller
+seed exists.
+
+\section{Lean formalization}
+\texttt{Langton231.lean} formalizes the coupling lemma, the general closure
+criterion, the specialization to the reference spiral, and the finite checks
+for the 231-cell board. Finite checks use kernel decision procedures rather
+than \texttt{native\_decide}. The file contains no \texttt{sorry} or
+\texttt{admit}, and \texttt{\#print axioms} reports only subsets of
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} for the
+main theorems.
+
+The file imports \texttt{Corner.Main} and \texttt{Corner.Clearance} from the
+reference Lean development. Verification therefore requires that upstream
+artifact, Lean 4.19.0, and Mathlib 4.19.0.
+
+\section{Limitations}
+\begin{enumerate}
+\item The result is conditional on P1 and P2.
+\item The reference preprint has not completed peer review.
+\item Definition correspondence requires independent audit.
+\item Global minimality is not claimed.
+\item Nonexistence of a seed with at most 230 black cells is not claimed.
+\item No priority claim is made.
+\end{enumerate}
+
+\section*{AI assistance}
+AI systems assisted with computational search, formalization, verification,
+and drafting. The author is responsible for the claims and limitations.
+
+\begin{thebibliography}{9}
+\bibitem{gundersen} B. Gundersen, ``Langton's ant need not build a highway,''
+Hexagon 2612.04270, 2026. Preprint.
+\bibitem{morihara} R. Morihara, smaller expanding-spiral seeds with 385 and
+487 black cells, Hexagon 2612.04807, 2026. Preprint.
+\bibitem{kawaguchi} Y. Kawaguchi and HIVE, 236-black-cell expanding-spiral
+seed, Wolfram Community post, 2026. Community report with verification code;
+not peer reviewed and not Lean-formalized.
+\end{thebibliography}
+
+\end{document}
