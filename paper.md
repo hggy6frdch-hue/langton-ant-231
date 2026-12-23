@@ -8,8 +8,10 @@ We present a 231-black-cell initial configuration for the classical
 two-colour Langton's ant. From `(7, -15)` facing north, the ant reaches the
 reference pose of the known expanding square spiral after 21,310 steps.
 A finite defect-closure certificate then shows that the subsequent pose and
-turn sequence agree with the reference spiral, conditional on the reference
-theorem and the visit-list identity stated below. The configuration and the
+turn sequence agree with the reference spiral. The reference theorem and
+the visit-list identity used below are proved external Lean theorems,
+not assumptions; the result is class B within the formal system, with
+that dependence noted and third-party review outstanding. The configuration and the
 finite certificate are formalized in Lean 4. The formalization contains no
 `sorry` and reports only standard axioms. We do not claim global minimality.
 
@@ -38,7 +40,8 @@ increasing north. The initial black cells are listed in `cells_231.json` and
 
 ![Figure 3. Spiral growth: synchronization and 10,000, 30,000, and 60,000 steps later, on a common scale.](figures/fig3-spiral-growth.svg)
 
-**Conditional theorem.** Assume:
+**Theorem (class B within the formal system).** The development imports
+two proved external Lean theorems:
 
 - **P1**, the reference theorem for the 741-cell spiral, including its lap
   structure and non-eventual-periodicity of the turn sequence; and
@@ -46,13 +49,15 @@ increasing north. The initial black cells are listed in `cells_231.json` and
   `k` and cell `z`, where `f` is the partner map of the reference
   construction.
 
-Then, after 21,310 steps, the 231-cell configuration has the reference pose,
+P1 and P2 are not assumptions or axioms in this development. After
+21,310 steps, the 231-cell configuration has the reference pose,
 and for every later time its pose and turn sequence equal those of the
-reference spiral shifted by 21,310 steps. In particular, under P1, its turn
+reference spiral shifted by 21,310 steps. In particular, its turn
 sequence is not eventually periodic.
 
-The word "conditional" is essential. The reference work is a preprint, and
-an independent audit of definition correspondence remains open.
+The annotation matters: the reference work is a preprint, definition
+correspondence was checked within the team, and independent third-party
+review remains outstanding.
 
 ## 3. Closure certificate
 
@@ -102,18 +107,18 @@ this package.
 ## 6. Related lower bound
 
 In a separate Lean development, every initial configuration with at most
-one black cell has been proved to eventually enter the highway, in the
-formal `EventuallyHighway` sense used there. Thus a non-highway seed
-requires at least two black cells (`k >= 2`) in that formalization. The
-proof type-checks with no `sorry` and reports only standard axioms. The
-connection between `EventuallyHighway` and the turn-word formulation of
-the highway conjecture has not yet been established, and definition
+one black cell has been proved to eventually enter the highway, both in
+the formal `EventuallyHighway` sense and in the turn-word form of the
+highway conjecture. Thus a non-highway seed requires at least two black
+cells (`k >= 2`); this lower bound is unconditional (class B). The proof
+type-checks with no `sorry` and reports only standard axioms. Definition
 correspondence requires independent audit. This result does not prove
 minimality for the 231-cell construction.
 
 ## 7. Limitations
 
-1. The result is conditional on P1 and P2.
+1. The result depends on proved external Lean theorems P1 and P2;
+   third-party review is outstanding.
 2. The reference preprint has not completed peer review.
 3. Definition correspondence between the formalization and the mathematical
    statement requires independent audit.
@@ -121,7 +126,18 @@ minimality for the 231-cell construction.
 5. Nonexistence of a seed with at most 230 black cells is not claimed.
 6. No priority claim is made.
 
-## 8. AI assistance
+## 8. Archived copy
+
+An archived copy of the repository page is held by the Internet Archive's
+Wayback Machine, saved at 2026-12-22 07:26:30 UTC:
+https://web.archive.org/web/20261222072630/https://github.com/hggy6frdch-hue/langton-ant-231
+This is a third-party web-archive record of the save date and time, showing
+that the page was archived then. It is not a cryptographic timestamp, which
+would instead show that data with a specific hash value existed by a given
+time, and on its own it does not prove that the archive contains the full
+manuscript contents or establish priority.
+
+## 9. AI assistance
 
 AI systems assisted with computational search, formalization, verification,
 and drafting. The author is responsible for the claims and limitations.

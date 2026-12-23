@@ -10,9 +10,10 @@ north in the coordinate convention described below, the configuration reaches
 the reference pose of the expanding square spiral after 21,310 steps. From
 that point onward, its pose and turn sequence agree with the 741-cell
 reference spiral. The turn sequence is therefore not eventually periodic,
-subject to the premises stated below.
+as stated below.
 
-This is a conditional formal result. Global minimality is not claimed, and
+This is a formal result within the formal system, with dependence on
+external Lean theorems noted below. Global minimality is not claimed, and
 no priority claim is made.
 
 ## Status and premises
@@ -21,7 +22,8 @@ The Lean development type-checks with no `sorry`, no `admit`, and no
 `native_decide`. The reported axioms are subsets of `propext`,
 `Classical.choice`, and `Quot.sound`.
 
-The result depends on two premises inherited from the reference formalization:
+The result imports two proved external Lean theorems from the reference
+formalization (they are not assumptions or axioms in this development):
 
 - **P1:** the reference theorem for the 741-cell configuration: it generates
   the expanding square spiral, with the stated lap structure and a
@@ -32,7 +34,9 @@ The result depends on two premises inherited from the reference formalization:
 The reference work is a preprint and has not completed peer review. An
 independent audit of the exact correspondence between the formal definitions
 and the mathematical statement remains necessary. For that reason, the
-231-cell result is described here as conditional on P1 and P2.
+231-cell result is class B within the formal system, with the external
+Lean theorem dependence noted, definition correspondence checked within
+the team, and third-party review still outstanding.
 
 ## Provenance
 
@@ -121,14 +125,13 @@ hold. The final configuration was then encoded and checked in Lean.
 ## Related lower-bound result
 
 In a separate Lean development, we have proved that every initial
-configuration with at most one black cell eventually enters the highway, in
-the formal `EventuallyHighway` sense used there. Equivalently, a
-non-highway seed requires at least two black cells (`k >= 2`) in that
-formalization. The proof type-checks with no `sorry` and reports only the
-standard axioms. It is not included in `Langton231.lean`. The connection
-between `EventuallyHighway` and the turn-word formulation of the highway
-conjecture has not yet been established, and an independent audit of the
-formal definitions remains necessary. This lower bound does not prove
+configuration with at most one black cell eventually enters the highway,
+both in the formal `EventuallyHighway` sense and in the turn-word form of
+the highway conjecture. Equivalently, a non-highway seed requires at
+least two black cells (`k >= 2`); this lower bound is unconditional
+(class B). The proof type-checks with no `sorry` and reports only the
+standard axioms. It is not included in `Langton231.lean`. An independent
+audit of the formal definitions remains necessary. This lower bound does not prove
 minimality for the 231-cell construction.
 
 ## Limitations
@@ -144,6 +147,20 @@ minimality for the 231-cell construction.
 
 AI systems assisted with search, formalization, verification, and drafting.
 The author is responsible for the claims, limitations, and release decision.
+
+## Archived copy
+
+An archived copy of this repository page is held by the Internet Archive's
+Wayback Machine, saved at 2026-12-22 07:26:30 UTC:
+
+https://web.archive.org/web/20261222072630/https://github.com/hggy6frdch-hue/langton-ant-231
+
+This is a third-party web-archive record of the save date and time: it shows
+that the repository page was archived at that time. It is not a cryptographic
+timestamp, which would instead show that data with a specific hash value
+existed by a given time. On its own, this record does not prove that the
+archive contains the full contents of the manuscript, nor does it establish
+priority.
 
 ## Authorship commitment
 
