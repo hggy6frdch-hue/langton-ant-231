@@ -231,3 +231,64 @@ pending calendar confirmation; run `ots upgrade` and `ots verify` on the
 decoded proof to complete verification. The timestamp shows the listed
 hashes existed by the anchoring time; it does not by itself prove
 priority, authorship, or discovery time.
+
+## Update 2026-12-23: a 220-cell seed (H220), Lean-verified
+
+A smaller seed with **220 black cells** was constructed by a
+curved-boundary splice and is added in this update. Starting at
+`(7, -15)` facing north, it reaches the reference pose `(-8, 40)` facing
+north of the expanding square spiral after 19,594 steps, with 1,872 black
+cells on the board at synchronization. At synchronization the defect
+against the 741-cell reference board has |D| = 1,131 cells and its
+f-closure has |S| = 1,862 cells, avoiding the lap-0 read set.
+
+**Lean verification:** `DefectClosure220.lean` type-checks with exit 0
+(`--trust=0`, Lean/Mathlib v4.19.0), with no `sorry`, no `admit`, and no
+`native_decide`; all reported axioms are exactly `propext`,
+`Classical.choice`, and `Quot.sound`. It proves the 220-cell count,
+synchronization at step 19,594, permanent agreement of pose and turn
+sequence with the reference spiral thereafter, and
+non-eventual-periodicity. As with the 231- and 221-cell results, this is
+class B within the formal system: it imports proved external Lean
+theorems (P1, P2) from Gundersen's development [1], definition
+correspondence is team-checked, and third-party review is outstanding.
+The origin-start form has not yet been formalized for H220. Upstream
+`Corner` modules are not redistributed here; verification follows the
+same procedure as above.
+
+**Provenance and attribution (important):** H220 is **not a fully
+original configuration**. It is a curved-boundary splice
+(`128*(x+y) - (x-y)^2 <= 1031` side from the H221 lineage above, opposite
+side from the 232-cell seed K232) of earlier seeds. K232 and the
+230-cell seed K230 behind H221 were reconstructed from Kawaguchi's
+public Wolfram Community post (232-cell image plus the published
+remove-2/add-1 exchanges); Q231 behind H221 is Quintet's own 231-cell
+seed above (published 2026-12-22 in this repository). The splice
+construction and the resulting 220-cell configuration are the new
+contribution reported here; the ingredient seeds are attributed as above.
+
+Global minimality, world-first status, and priority are **not** claimed.
+Nonexistence of a seed with 219 or fewer black cells is not proved;
+finite search around the 220 family found no seed below 220 in the
+searched range, which is not a lower-bound proof.
+
+Files added: `cells_220.json` (SHA-256
+`1cc11168e1f60adfe72092f980dec6c532148d2ca68f6f51fcc02777550c0b67`),
+`cells_220.txt`, `verify_220.py` (independent finite check:
+`python3 verify_220.py`), `DefectClosure220.lean`, and
+`figures/fig1-initial-configuration-220.svg` (red cells are the
+K232-splice side, black cells the H221-lineage side).
+
+![Initial configuration: 220 black cells](figures/fig1-initial-configuration-220.svg)
+
+**Timestamp:** an OpenTimestamps proof over
+`timestamps-220/manifest-220-final-2026-12-23.md` (manifest SHA-256
+`bcc9fa45df43353209cb9076428de4dea7fdde95b5be490c837dae1630a39f76`,
+listing the SHA-256 hashes of the 220 files above) was stamped on
+2026-12-23; the proof is included base64-encoded as
+`timestamps-220/manifest-220-final-2026-12-23.md.ots.b64.txt`
+(decode with `base64 -d`). At stamping time the Bitcoin anchoring was
+pending calendar confirmation; run `ots upgrade` and `ots verify` on the
+decoded proof to complete verification. The timestamp shows the listed
+hashes existed by the anchoring time; it does not by itself prove
+priority, authorship, or discovery time.
