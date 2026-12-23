@@ -168,3 +168,66 @@ No authorship-commitment hashes have been inserted in this release, and no
 such commitment should be inferred from this repository. The owner may add
 SHA-256 and SHA-512 digests, generated offline with `make_commitment.py`
 from a secret that is never committed, in a later commit.
+
+## Update 2026-12-23: a 221-cell seed (H221), Lean-verified
+
+A smaller seed with **221 black cells** was constructed by a half-plane
+splice and is added in this update. Starting at `(7, -15)` facing north, it
+reaches the reference pose `(-8, 40)` facing north of the expanding square
+spiral after 20,114 steps, with 1,937 black cells on the board at
+synchronization. At synchronization the defect against the 741-cell
+reference board has |D| = 1,196 cells and its f-closure has |S| = 1,920
+cells, avoiding the lap-0 read set.
+
+**Lean verification:** `DefectClosure221.lean` and `Origin221.lean`
+(with `Translation231.lean`) type-check with exit 0 (`--trust=0`,
+Lean/Mathlib v4.19.0), with no `sorry`, no `admit`, and no
+`native_decide`; all reported axioms are exactly `propext`,
+`Classical.choice`, and `Quot.sound`. They prove the 221-cell count,
+synchronization at step 20,114, permanent agreement of pose and turn
+sequence with the reference spiral thereafter, non-eventual-periodicity,
+and the origin-start form: an initial black set of exactly 221 cells with
+the ant at the origin facing north whose turn sequence is not eventually
+periodic and refutes every onset/phase of the 104-word highway tail.
+As with the 231-cell result, this is class B within the formal system:
+it imports proved external Lean theorems (P1, P2) from Gundersen's
+development [1], definition correspondence is team-checked, and
+third-party review is outstanding. Upstream `Corner` modules are not
+redistributed here; verification follows the same procedure as above.
+
+**Provenance and attribution (important):** H221 is **not a fully
+original configuration**. It is a half-plane splice of two earlier seeds:
+the `x + y <= -12` side (67 of the 221 cells) comes from the 230-cell seed
+reconstructed from Kawaguchi's public Wolfram Community post (232-cell
+image plus the published remove-2/add-1 exchanges), and the
+`x + y > -12` side (154 cells) comes from Quintet's own 231-cell seed
+Q231 above (published 2026-12-22 in this repository). The splice
+construction and the resulting 221-cell configuration are the new
+contribution reported here; the ingredient seeds are attributed as above.
+
+Global minimality, world-first status, and priority are **not** claimed.
+Nonexistence of a seed with 220 or fewer black cells is not proved;
+finite exchange-neighbourhood search around H221 found no seed below 221
+in the searched range, which is not a lower-bound proof.
+
+Files added: `cells_221.json` (SHA-256
+`822a3e62082f284e4c20268c9a3333cc1db4275df7dd88511c27a34b37d37b7a`),
+`cells_221.txt`, `verify_221.py` (independent finite check:
+`python3 verify_221.py`), `DefectClosure221.lean`, `Origin221.lean`,
+`Translation231.lean`, and
+`figures/fig1-initial-configuration-221.svg` (red cells are the
+K230-splice side, black cells the Q231 side).
+
+![Initial configuration: 221 black cells](figures/fig1-initial-configuration-221.svg)
+
+**Timestamp:** an OpenTimestamps proof over
+`timestamps-221/manifest-221-final-2026-12-23.md` (manifest SHA-256
+`e6960a9dca47b65cfaba212b4ba4dca346091cd46fb1e052fa4fd803b306199f`,
+listing the SHA-256 hashes of the 221 files above) was stamped on
+2026-12-23; the proof is included base64-encoded as
+`timestamps-221/manifest-221-final-2026-12-23.md.ots.b64.txt`
+(decode with `base64 -d`). At stamping time the Bitcoin anchoring was
+pending calendar confirmation; run `ots upgrade` and `ots verify` on the
+decoded proof to complete verification. The timestamp shows the listed
+hashes existed by the anchoring time; it does not by itself prove
+priority, authorship, or discovery time.
